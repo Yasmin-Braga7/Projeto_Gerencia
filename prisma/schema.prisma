@@ -1,0 +1,53 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Aqui vou criar a fonte de Dados(SQLite)
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Part {
+  id                String      @id @default(uuid())
+  name              String
+  code              String      @unique
+  category          String
+  price             Float
+  minQuantity       Int
+  currentQuantity   Int
+  location          String
+
+  // Relacionamentos
+  movements      Movement[]
+  serviceOrders  ServiceOrder[]
+}
+
+model Supplier {
+  id               String      @id @default(uuid())
+  companyName      String
+  cnpj             String
+  contact          String
+}
+
+model Movement {
+  id            String      @id @default(uuid())
+  partId        String
+  part          Part        @relation(fields: [partId], references: [id])
+  type          String
+  quantity      Int
+  reason        String
+  createAt      DateTime    @default(now())
+}
+
+model ServiceOrder {
+  id                String        @id @default(uuid())
+  status            String        @default("OPEN")
+  vehicle           String
+  customerName      String
+  mechanic          String
+
+  // Relacionamento
+  parts      Part[]
+}
