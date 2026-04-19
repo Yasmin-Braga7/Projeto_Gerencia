@@ -3,10 +3,9 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Aqui vou criar a fonte de Dados(SQLite)
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
+  url      = "file:./prisma/dev.db"
 }
 
 model Part {
