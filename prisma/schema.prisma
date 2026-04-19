@@ -19,8 +19,10 @@ model Part {
   location          String
 
   // Relacionamentos
+  supplierId     String?
+  supplier       Supplier?      @relation(fields: [supplierId], references: [id])
   movements      Movement[]
-  serviceOrders  ServiceOrder[]
+  OrderItems     OrderPart[]
 }
 
 model Supplier {
@@ -28,6 +30,9 @@ model Supplier {
   companyName      String
   cnpj             String
   contact          String
+
+  // Relacionamento
+  parts      Part[]
 }
 
 model Movement {
@@ -37,7 +42,7 @@ model Movement {
   type          String
   quantity      Int
   reason        String
-  createAt      DateTime    @default(now())
+  createdAt      DateTime    @default(now())
 }
 
 model ServiceOrder {
@@ -48,5 +53,17 @@ model ServiceOrder {
   mechanic          String
 
   // Relacionamento
-  parts      Part[]
+  items      OrderPart[]
+}
+
+model OrderPart {
+  id                  String      @id @default(uuid())
+  serviceOrderId      String
+  partId              String
+  quantity            Int
+  unitPrice           Float
+
+  // Relacionamento
+  serviceOrder        ServiceOrder @relation(fields: [serviceOrderId], references: [id])
+  part                Part         @relation(fields: [partId], references: [id])    
 }
