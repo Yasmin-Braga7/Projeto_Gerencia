@@ -21,6 +21,12 @@ server.get('/', (req, res, next) =>{
 server.get('/parts', PartsController.listar);
 server.post('/parts', PartsController.criar);
 
+server.get('/parts/low-stock', PartsController.alertaEstoque);
+
+server.get('/parts/:id', PartsController.buscarPorId);
+server.put('/parts/:id', PartsController.atualizar);
+server.del('/parts/:id', PartsController.remover);
+
 const PORT = 3000;
 server.listen(PORT, () => {
     console.log(`Servidor ${server.name} executando em ${server.url}`);
