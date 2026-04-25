@@ -8,7 +8,9 @@ async function main() {
         data: {
             companyName: 'AutorPeças vv2',
             cnpj: '12.345.678/0001-99',
-            contact: 'ze@motor.com'
+            phone: '(11) 99888-7777',
+            email: 'ze@motor.com',
+            responsibleName: 'Zé Almeida'
         }
     });
     console.log(' deu certo1')

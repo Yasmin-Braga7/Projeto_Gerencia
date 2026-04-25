@@ -29,7 +29,9 @@ model Supplier {
   id               String      @id @default(uuid())
   companyName      String
   cnpj             String
-  contact          String
+  phone            String
+  email            String
+  responsibleName  String
 
   // Relacionamento
   parts      Part[]
