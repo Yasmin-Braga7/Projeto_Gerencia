@@ -27,7 +27,7 @@ class PartsController {
 
     static async criar(req, res) {
         try {
-            const {name, code, category, price, minQuantity, currentQuantity, location} = req.body;
+            const {name, code, category, price, minQuantity, currentQuantity, location, supplierId} = req.body;
             const novaPeca = await prisma.part.create({
                 data: {
                     name,
@@ -36,7 +36,8 @@ class PartsController {
                     price,
                     minQuantity,
                     currentQuantity,
-                    location
+                    location,
+                    supplierId
                 }
             });
             res.send(201, novaPeca);

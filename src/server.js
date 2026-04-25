@@ -1,5 +1,6 @@
 const restify = require('restify');
 const PartsController = require('./controllers/parts.controller');
+const SuppliersController = require('./controllers/suppliers.controller')
 
 const server = restify.createServer({
     name: 'gerencia-oficina=api',
@@ -18,6 +19,7 @@ server.get('/', (req, res, next) =>{
     return next();
 });
 
+// ROTAS DE PEÇAS
 server.get('/parts', PartsController.listar);
 server.post('/parts', PartsController.criar);
 
@@ -26,6 +28,15 @@ server.get('/parts/low-stock', PartsController.alertaEstoque);
 server.get('/parts/:id', PartsController.buscarPorId);
 server.put('/parts/:id', PartsController.atualizar);
 server.del('/parts/:id', PartsController.remover);
+
+
+// ROTAS DE FORNECEDOR
+server.get('/supplier', SuppliersController.listar);
+server.post('/supplier', SuppliersController.criar);
+server.get('/supplier/:id', SuppliersController.buscarPorId);
+server.get('/supplier/:id/parts', SuppliersController.listarPecasDoFornecedor);
+server.put('/supplier/:id', SuppliersController.atualizar);
+server.del('/supplier/:id', SuppliersController.deletar);
 
 const PORT = 3000;
 server.listen(PORT, () => {
