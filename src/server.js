@@ -1,6 +1,7 @@
 const restify = require('restify');
 const PartsController = require('./controllers/parts.controller');
-const SuppliersController = require('./controllers/suppliers.controller')
+const SuppliersController = require('./controllers/suppliers.controller');
+const MovementsController = require('./controllers/movements.controller');
 
 const server = restify.createServer({
     name: 'gerencia-oficina=api',
@@ -37,6 +38,10 @@ server.get('/supplier/:id', SuppliersController.buscarPorId);
 server.get('/supplier/:id/parts', SuppliersController.listarPecasDoFornecedor);
 server.put('/supplier/:id', SuppliersController.atualizar);
 server.del('/supplier/:id', SuppliersController.deletar);
+
+// ROTAS DE MOVIMENTAÇÕES (ESTOQUE)
+server.get('/movements', MovementsController.listar);
+server.post('/movements', MovementsController.criar);
 
 const PORT = 3000;
 server.listen(PORT, () => {

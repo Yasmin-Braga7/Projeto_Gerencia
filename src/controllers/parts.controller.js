@@ -50,7 +50,7 @@ class PartsController {
         try {
             const {id} = req.params;
             const dadosAtualizados = req.body;
-            const partAtualizada = await prisma.part.uptade({
+            const partAtualizada = await prisma.part.update({
                 where: {id: id},
                 data: dadosAtualizados
             });
